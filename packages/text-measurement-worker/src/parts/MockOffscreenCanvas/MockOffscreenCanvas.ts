@@ -10,11 +10,11 @@ class MockOffscreenCanvasRenderingContext2D {
 
   measureText(text: string): TextMetrics {
     // Parse font string to get fontSize (format: "weight sizepx family")
-    const fontMatch = this.font.match(/(\d+)\s+(\d+)px\s+(.+)/)
+    const fontMatch = /(\d+)\s+(\d+)px\s+(.+)/.exec(this.font)
     const fontSize = fontMatch ? Number.parseFloat(fontMatch[2]) : 10
 
     // Parse letterSpacing (format: "Xpx")
-    const letterSpacingMatch = this.letterSpacing.match(/(-?\d+(?:\.\d+)?)px/)
+    const letterSpacingMatch = /(-?\d+(?:\.\d+)?)px/.exec(this.letterSpacing)
     const letterSpacing = letterSpacingMatch ? Number.parseFloat(letterSpacingMatch[1]) : 0
 
     // Simple approximation: each character width scales with font size
@@ -75,9 +75,10 @@ export function mockOffscreenCanvas(options: MockOffscreenCanvasOptions = {}): {
 } {
   const { '2dContextAvailable': contextAvailable = true } = options
 
+  const runtime = globalThis as { OffscreenCanvas?: typeof OffscreenCanvas }
+
   // Store original value for cleanup
-  // @ts-ignore
-  const originalOffscreenCanvas = globalThis.OffscreenCanvas
+  const originalOffscreenCanvas = runtime.OffscreenCanvas
 
   // Create a factory function that uses the options
   const MockOffscreenCanvasWithOptions = class extends MockOffscreenCanvas {
@@ -86,18 +87,15 @@ export function mockOffscreenCanvas(options: MockOffscreenCanvasOptions = {}): {
     }
   }
 
-  // @ts-expect-error - Adding global OffscreenCanvas
-  globalThis.OffscreenCanvas = MockOffscreenCanvasWithOptions as typeof OffscreenCanvas
+  runtime.OffscreenCanvas = MockOffscreenCanvasWithOptions as unknown as typeof OffscreenCanvas
 
   return {
     [Symbol.dispose]: (): void => {
       // Restore original OffscreenCanvas
       if (originalOffscreenCanvas === undefined) {
-        // @ts-ignore
-        delete globalThis.OffscreenCanvas
+        delete runtime.OffscreenCanvas
       } else {
-        // @ts-ignore
-        globalThis.OffscreenCanvas = originalOffscreenCanvas
+        runtime.OffscreenCanvas = originalOffscreenCanvas
       }
     },
   }

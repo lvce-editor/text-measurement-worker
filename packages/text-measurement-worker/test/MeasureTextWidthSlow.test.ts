@@ -51,14 +51,14 @@ test('measureTextWidthSlow returns width for longer text', () => {
 
 test('measureTextWidthSlow throws error for invalid text type', () => {
   expect(() => {
-    // @ts-expect-error
+    // @ts-expect-error Confirm that the runtime rejects invalid arguments from JavaScript callers.
     MeasureTextWidthSlow.measureTextWidthSlow(null, 400, 16, 'Arial', 0, false, 10)
   }).toThrow()
 })
 
 test('measureTextWidthSlow throws error for invalid letterSpacing type', () => {
   expect(() => {
-    // @ts-expect-error
+    // @ts-expect-error Confirm that the runtime rejects invalid arguments from JavaScript callers.
     MeasureTextWidthSlow.measureTextWidthSlow('hello', 400, 16, 'Arial', '0', false, 10)
   }).toThrow('letterSpacing must be of type number')
 })

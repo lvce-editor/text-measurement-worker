@@ -25,90 +25,23 @@ test('getContext returns same context on multiple calls', () => {
   expect(context1).toBe(context2)
 })
 
-test('measureText calculates width with default font', () => {
+test.each([
+  ['default font', '10px monospace', '0px', 'hello', 30],
+  ['custom font size', '400 20px Arial', '0px', 'hello', 60],
+  ['letter spacing', '400 10px Arial', '2px', 'hello', 38],
+  ['negative letter spacing', '400 10px Arial', '-1px', 'hello', 26],
+  ['decimal letter spacing', '400 10px Arial', '1.5px', 'hello', 36],
+  ['empty string', '10px monospace', '0px', '', 0],
+  ['single character', '400 10px Arial', '2px', 'a', 6],
+])('measureText calculates width for %s', (_description, font, letterSpacing, text, width) => {
   const canvas = new OffscreenCanvas(100, 200)
   const context = canvas.getContext('2d')
   if (!context) {
     throw new Error('Context should not be null')
   }
-
-  const metrics = context.measureText('hello')
-  expect(metrics.width).toBe(30)
-})
-
-test('measureText calculates width with custom font size', () => {
-  const canvas = new OffscreenCanvas(100, 200)
-  const context = canvas.getContext('2d')
-  if (!context) {
-    throw new Error('Context should not be null')
-  }
-
-  context.font = '400 20px Arial'
-  const metrics = context.measureText('hello')
-  expect(metrics.width).toBe(60)
-})
-
-test('measureText calculates width with letter spacing', () => {
-  const canvas = new OffscreenCanvas(100, 200)
-  const context = canvas.getContext('2d')
-  if (!context) {
-    throw new Error('Context should not be null')
-  }
-
-  context.font = '400 10px Arial'
-  context.letterSpacing = '2px'
-  const metrics = context.measureText('hello')
-  expect(metrics.width).toBe(38)
-})
-
-test('measureText calculates width with negative letter spacing', () => {
-  const canvas = new OffscreenCanvas(100, 200)
-  const context = canvas.getContext('2d')
-  if (!context) {
-    throw new Error('Context should not be null')
-  }
-
-  context.font = '400 10px Arial'
-  context.letterSpacing = '-1px'
-  const metrics = context.measureText('hello')
-  expect(metrics.width).toBe(26)
-})
-
-test('measureText calculates width with decimal letter spacing', () => {
-  const canvas = new OffscreenCanvas(100, 200)
-  const context = canvas.getContext('2d')
-  if (!context) {
-    throw new Error('Context should not be null')
-  }
-
-  context.font = '400 10px Arial'
-  context.letterSpacing = '1.5px'
-  const metrics = context.measureText('hello')
-  expect(metrics.width).toBe(36)
-})
-
-test('measureText handles empty string', () => {
-  const canvas = new OffscreenCanvas(100, 200)
-  const context = canvas.getContext('2d')
-  if (!context) {
-    throw new Error('Context should not be null')
-  }
-
-  const metrics = context.measureText('')
-  expect(metrics.width).toBe(0)
-})
-
-test('measureText handles single character', () => {
-  const canvas = new OffscreenCanvas(100, 200)
-  const context = canvas.getContext('2d')
-  if (!context) {
-    throw new Error('Context should not be null')
-  }
-
-  context.font = '400 10px Arial'
-  context.letterSpacing = '2px'
-  const metrics = context.measureText('a')
-  expect(metrics.width).toBe(6)
+  context.font = font
+  context.letterSpacing = letterSpacing
+  expect(context.measureText(text).width).toBe(width)
 })
 
 test('measureText returns correct TextMetrics properties', () => {

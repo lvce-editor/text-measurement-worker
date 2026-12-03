@@ -12,7 +12,6 @@ export const loadFont = async (fontName: string, fontUrl: string): Promise<void>
     const fontFace = new FontFace(fontName, fontUrl, {})
     await fontFace.load()
     const fonts = GetFonts.getFonts()
-    // @ts-ignore
     fonts.add(fontFace)
   } catch (error) {
     throw new VError(error, `Failed to load font ${fontName}`)
