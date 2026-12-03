@@ -1,8 +1,5 @@
 export const countWrappedLines = (text: string, width: number, measureText: (text: string) => number): number => {
-  if (text === '') {
-    return 1
-  }
-  if (measureText(text) <= width) {
+  if (text === '' || measureText(text) <= width) {
     return 1
   }
   let lineCount = 1

@@ -1,6 +1,6 @@
 import * as Character from '../Character/Character.ts'
 
-export const normalizeText = (text: string, normalize: any, tabSize: number): string => {
+export const normalizeText = (text: string, normalize: boolean, tabSize: number): string => {
   if (normalize) {
     return text.replaceAll(Character.Tab, Character.Space.repeat(tabSize))
   }

@@ -3,7 +3,7 @@ import * as TextSegmenter from '../TextSegmenter/TextSegmenter.ts'
 
 export const getAccurateColumnIndexUnicode = (
   line: string,
-  guess: any,
+  guess: number,
   averageCharWidth: number,
   eventX: number,
   fontWeight: number,

@@ -1,4 +1,5 @@
+declare const document: { readonly fonts: FontFaceSet }
+
 export const getFonts = (): FontFaceSet => {
-  // @ts-ignore
   return globalThis.fonts || document.fonts
 }

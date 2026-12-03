@@ -28,7 +28,6 @@ export const measureTextWidthSlow = (
   const ctx = GetTextMeasureContext.getContext()
   ctx.letterSpacing = letterSpacingString
   ctx.font = fontString
-  const metrics = ctx.measureText(text)
-  const { width } = metrics
+  const { width } = ctx.measureText(text)
   return width
 }

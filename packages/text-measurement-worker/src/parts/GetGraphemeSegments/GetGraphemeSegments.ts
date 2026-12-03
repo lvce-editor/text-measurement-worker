@@ -7,7 +7,6 @@ const getBoundaries = (line: string): readonly number[] => {
     return Array.from({ length: line.length + 1 }, (_, index) => index)
   }
   if (typeof Intl.Segmenter === 'function') {
-    // @ts-ignore Intl.Segmenter is not available in all supported runtimes.
     return [...Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(line), ({ index }) => index), line.length]
   }
   const boundaries = [0]

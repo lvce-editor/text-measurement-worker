@@ -5,46 +5,28 @@ import { mockFonts } from '../src/parts/MockFonts/MockFonts.ts'
 test('loadFont - success', async () => {
   const fontName = 'TestFont'
   const fontUrl = 'url(./test-font.woff2)'
-  let fontFaceConstructorCalled = false
-  let fontFaceConstructorArgs: readonly any[] = []
-  const mockFontFace = {
-    load: async (): Promise<void> => {},
-  }
-  const addedFontFaces: any[] = []
-  const mockFontFaceSet = {
-    add: (fontFace: any): void => {
-      addedFontFaces.push(fontFace)
-    },
-  } as unknown as FontFaceSet
-  const FontFaceConstructor = function (...args: readonly any[]): any {
-    fontFaceConstructorCalled = true
-    fontFaceConstructorArgs = args
-    return mockFontFace
-  } as any
-  mockFonts({
-    FontFaceConstructor,
-    fonts: mockFontFaceSet,
-    mockType: 'global',
-  })
+  using fontMocks = mockFonts()
 
   await LoadFont.loadFont(fontName, fontUrl)
 
-  expect(fontFaceConstructorCalled).toBe(true)
-  expect(fontFaceConstructorArgs).toEqual([fontName, fontUrl, {}])
-  expect(addedFontFaces).toEqual([mockFontFace])
+  expect(fontMocks.getFontFaceCalls()).toEqual([{ name: fontName, options: {}, url: fontUrl }])
+  expect(fontMocks.getAddedFonts()).toEqual(fontMocks.getLoadCalls())
+  expect(fontMocks.getAddedFonts()).toHaveLength(1)
 })
 
 test('loadFont - throws error when fontName is not a string', async () => {
-  const fontName = 123 as any
+  const fontName = 123
   const fontUrl = 'url(./test-font.woff2)'
 
+  // @ts-expect-error Confirm invalid arguments from JavaScript callers fail at runtime.
   await expect(LoadFont.loadFont(fontName, fontUrl)).rejects.toThrow()
 })
 
 test('loadFont - throws error when fontUrl is not a string', async () => {
   const fontName = 'TestFont'
-  const fontUrl = 123 as any
+  const fontUrl = 123
 
+  // @ts-expect-error Confirm invalid arguments from JavaScript callers fail at runtime.
   await expect(LoadFont.loadFont(fontName, fontUrl)).rejects.toThrow()
 })
 
@@ -59,22 +41,13 @@ test('loadFont - throws VError when FontFace.load fails', async () => {
   const fontName = 'TestFont'
   const fontUrl = 'url(./test-font.woff2)'
   const loadError = new Error('Failed to load font file')
-  const mockFontFace = {
-    load: async (): Promise<void> => {
+  using fontMocks = mockFonts({
+    onLoad() {
       throw loadError
     },
-  }
-  const mockFontFaceSet = {
-    add: (): void => {},
-  } as unknown as FontFaceSet
-  const FontFaceConstructor = function () {
-    return mockFontFace
-  } as any
-  mockFonts({
-    FontFaceConstructor,
-    fonts: mockFontFaceSet,
-    mockType: 'global',
   })
 
   await expect(LoadFont.loadFont(fontName, fontUrl)).rejects.toThrow('Failed to load font TestFont')
+  expect(fontMocks.getLoadCalls()).toHaveLength(1)
+  expect(fontMocks.getAddedFonts()).toEqual([])
 })
