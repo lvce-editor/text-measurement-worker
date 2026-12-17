@@ -59,7 +59,7 @@ class MockOffscreenCanvas {
     this.contextAvailable = contextAvailable
   }
 
-  getContext(contextType: '2d'): OffscreenCanvasRenderingContext2D | null {
+  getContext(contextType: string): OffscreenCanvasRenderingContext2D | null {
     if (!this.contextAvailable) {
       return null
     }

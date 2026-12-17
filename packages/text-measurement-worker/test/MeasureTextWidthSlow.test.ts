@@ -53,7 +53,7 @@ test('measureTextWidthSlow throws error for invalid text type', () => {
   expect(() => {
     // @ts-expect-error Confirm that the runtime rejects invalid arguments from JavaScript callers.
     MeasureTextWidthSlow.measureTextWidthSlow(null, 400, 16, 'Arial', 0, false, 10)
-  }).toThrow()
+  }).toThrow('expected value to be of type string')
 })
 
 test('measureTextWidthSlow throws error for invalid letterSpacing type', () => {
