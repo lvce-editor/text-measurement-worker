@@ -81,7 +81,7 @@ export function mockFonts(options: MockFontsOptions = {}): MockFontsReturn {
         load: async (): Promise<FontFace> => {
           loadCalls.push(mockFontFace)
           if (onLoad) {
-            return await onLoad(mockFontFace)
+            return onLoad(mockFontFace)
           }
           return mockFontFace
         },

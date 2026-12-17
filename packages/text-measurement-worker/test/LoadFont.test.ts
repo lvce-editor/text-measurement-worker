@@ -19,7 +19,7 @@ test('loadFont - throws error when fontName is not a string', async () => {
   const fontUrl = 'url(./test-font.woff2)'
 
   // @ts-expect-error Confirm invalid arguments from JavaScript callers fail at runtime.
-  await expect(LoadFont.loadFont(fontName, fontUrl)).rejects.toThrow()
+  await expect(LoadFont.loadFont(fontName, fontUrl)).rejects.toThrow('expected value to be of type string')
 })
 
 test('loadFont - throws error when fontUrl is not a string', async () => {
@@ -27,7 +27,7 @@ test('loadFont - throws error when fontUrl is not a string', async () => {
   const fontUrl = 123
 
   // @ts-expect-error Confirm invalid arguments from JavaScript callers fail at runtime.
-  await expect(LoadFont.loadFont(fontName, fontUrl)).rejects.toThrow()
+  await expect(LoadFont.loadFont(fontName, fontUrl)).rejects.toThrow('expected value to be of type string')
 })
 
 test('loadFont - throws error when fontName starts with quotes', async () => {
