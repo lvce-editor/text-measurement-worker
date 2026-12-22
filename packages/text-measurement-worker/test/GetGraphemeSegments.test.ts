@@ -7,11 +7,11 @@ const technologist = '\u{1F469}\u{200D}\u{1F4BB}'
 const usFlag = '\u{1F1FA}\u{1F1F8}'
 
 test('returns serializable grapheme boundaries with UTF-16 indices', () => {
-  expect(getGraphemeSegments([`a${combiningAcuteAccent}${technologist}\tb`])).toEqual([[0, 2, 7, 8, 9]])
+  expect(getGraphemeSegments([`a${combiningAcuteAccent}${technologist}\tb`])).toStrictEqual([[0, 2, 7, 8, 9]])
 })
 
 test('returns boundaries for the current line content', () => {
-  expect(getGraphemeSegments(['a', 'ab'])).toEqual([
+  expect(getGraphemeSegments(['a', 'ab'])).toStrictEqual([
     [0, 1],
     [0, 1, 2],
   ])
@@ -21,7 +21,7 @@ test('falls back to code-point boundaries when Intl.Segmenter is unavailable', (
   const segmenter = Intl.Segmenter
   Object.defineProperty(Intl, 'Segmenter', { configurable: true, value: undefined })
   try {
-    expect(getGraphemeSegments([`a${combiningAcuteAccent}${grinningFace}`])).toEqual([[0, 1, 2, 4]])
+    expect(getGraphemeSegments([`a${combiningAcuteAccent}${grinningFace}`])).toStrictEqual([[0, 1, 2, 4]])
   } finally {
     Object.defineProperty(Intl, 'Segmenter', { configurable: true, value: segmenter })
   }
@@ -38,7 +38,7 @@ test('segments printable ASCII and tabs without initializing Intl.Segmenter', ()
     },
   })
   try {
-    expect(getGraphemeSegments(['hello world', '\t', ''])).toEqual([[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [0, 1], [0]])
+    expect(getGraphemeSegments(['hello world', '\t', ''])).toStrictEqual([[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [0, 1], [0]])
   } finally {
     Object.defineProperty(Intl, 'Segmenter', { configurable: true, value: segmenter })
   }
@@ -49,5 +49,5 @@ test('matches Unicode grapheme segmentation for ASCII and mixed content', () => 
   const lines = [ascii, 'hello\tworld', '\r\n', 'a\r\nb', `a${combiningAcuteAccent}`, usFlag, `a${technologist}b`]
   const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
   const expected = lines.map((line) => [...Array.from(segmenter.segment(line), ({ index }) => index), line.length])
-  expect(getGraphemeSegments(lines)).toEqual(expected)
+  expect(getGraphemeSegments(lines)).toStrictEqual(expected)
 })
