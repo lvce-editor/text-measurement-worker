@@ -9,8 +9,8 @@ test('loadFont - success', async () => {
 
   await LoadFont.loadFont(fontName, fontUrl)
 
-  expect(fontMocks.getFontFaceCalls()).toEqual([{ name: fontName, options: {}, url: fontUrl }])
-  expect(fontMocks.getAddedFonts()).toEqual(fontMocks.getLoadCalls())
+  expect(fontMocks.getFontFaceCalls()).toStrictEqual([{ name: fontName, options: {}, url: fontUrl }])
+  expect(fontMocks.getAddedFonts()).toStrictEqual(fontMocks.getLoadCalls())
   expect(fontMocks.getAddedFonts()).toHaveLength(1)
 })
 
@@ -49,5 +49,5 @@ test('loadFont - throws VError when FontFace.load fails', async () => {
 
   await expect(LoadFont.loadFont(fontName, fontUrl)).rejects.toThrow('Failed to load font TestFont')
   expect(fontMocks.getLoadCalls()).toHaveLength(1)
-  expect(fontMocks.getAddedFonts()).toEqual([])
+  expect(fontMocks.getAddedFonts()).toStrictEqual([])
 })
